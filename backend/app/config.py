@@ -11,8 +11,9 @@ class Settings(BaseSettings):
     """Centralized configuration for upload limits, paths, and extraction thresholds."""
 
     app_name: str = "ResearchLens API"
-    app_version: str = "0.1.0"
+    app_version: str = "0.2.0"
     upload_dir: Path = BACKEND_DIR / "uploads"
+    database_url: str = f"sqlite:///{(BACKEND_DIR / 'researchlens.db').as_posix()}"
     max_file_size_bytes: int = 25 * 1024 * 1024  # 25 MB
     min_extractable_chars: int = 50
     allowed_extensions: tuple[str, ...] = (".pdf", ".docx", ".txt", ".md", ".tex")

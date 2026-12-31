@@ -7,14 +7,18 @@ import fitz
 import pytest
 
 from app.config import settings
+from app.database.session import configure_database
 
 
 @pytest.fixture
 def isolated_upload_dir(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
-    """Redirect settings.upload_dir to a temporary directory for API tests."""
+    """Redirect upload_dir and SQLite database to a temporary directory for API tests."""
     upload_dir = tmp_path / "uploads"
     upload_dir.mkdir(parents=True, exist_ok=True)
+    db_path = tmp_path / "test_researchlens.db"
     monkeypatch.setattr(settings, "upload_dir", upload_dir)
+    monkeypatch.setattr(settings, "database_url", f"sqlite:///{db_path.as_posix()}")
+    configure_database(settings.database_url)
     return upload_dir
 
 

@@ -1,11 +1,15 @@
 """Upload endpoint for ingesting academic papers (PDF, DOCX, TXT, MD, TEX)."""
 
+import json
 from pathlib import Path
 import uuid
 
-from fastapi import APIRouter, File, HTTPException, UploadFile, status
+from fastapi import APIRouter, Depends, File, HTTPException, UploadFile, status
+from sqlalchemy.orm import Session
 
 from app.config import settings
+from app.database.session import get_db
+from app.models.paper import PaperRecord
 from app.schemas.document import PaperUploadResponse
 from app.services.document_processor import extract_document, get_supported_format
 from app.services.exceptions import DocumentExtractionError, DocumentValidationError
@@ -40,8 +44,11 @@ async def _save_upload_with_limit(upload: UploadFile, destination: Path, max_byt
     status_code=status.HTTP_201_CREATED,
     summary="Upload and extract text from an academic paper",
 )
-async def upload_paper(file: UploadFile = File(...)) -> PaperUploadResponse:
-    """Validate an uploaded document, store it safely, and extract text with page/segment info."""
+async def upload_paper(
+    file: UploadFile = File(...),
+    db: Session = Depends(get_db),
+) -> PaperUploadResponse:
+    """Validate an uploaded document, store it, persist metadata, and extract text."""
     if not file.filename:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
@@ -74,6 +81,29 @@ async def upload_paper(file: UploadFile = File(...)) -> PaperUploadResponse:
         ) from exc
     finally:
         await file.close()
+
+    record = PaperRecord(
+        id=paper_id,
+        filename=original_name,
+        title=Path(original_name).stem,
+        file_format=extraction.file_format,
+        file_size_bytes=file_size,
+        storage_path=str(saved_path),
+        source_type="upload",
+        source_url=None,
+        location_type=extraction.location_type,
+        total_pages=extraction.total_pages,
+        extracted_pages_count=extraction.extracted_pages_count,
+        empty_pages_json=json.dumps(extraction.empty_pages),
+        total_characters=extraction.total_characters,
+        has_low_text=extraction.has_low_text,
+        ocr_status=extraction.ocr_status,
+        warning=extraction.warning,
+        status="uploaded",
+        pages_json=json.dumps([p.model_dump() for p in extraction.pages]),
+    )
+    db.add(record)
+    db.commit()
 
     return PaperUploadResponse(
         paper_id=paper_id,
