@@ -14,9 +14,10 @@ nltk==3.9.2
 numpy==2.4.2
 scikit-learn==1.10.0
 
-# Phase 4: Abstractive Summarization (also install CPU PyTorch when running HF inference locally)
+# Phase 4 & 5: Abstractive Summarization & Information Extraction
 transformers==5.17.0
 safetensors==0.8.0
+spacy==3.8.11
 
 # Testing
 pytest==9.1.1
