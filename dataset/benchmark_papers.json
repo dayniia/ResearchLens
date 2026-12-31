@@ -1,0 +1,117 @@
+{
+  "dataset_name": "ResearchLens Academic Summarization Benchmark v1",
+  "papers": [
+    {
+      "paper_id": "paper-01-extractive-eval",
+      "title": "Empirical Comparison of Graph-Based and Term-Weighted Extractive Summarizers for Scientific Articles",
+      "file_format": "pdf",
+      "reference_summary": "This study investigates how term-weighted TF-IDF and graph-based TextRank methods compare on scientific article summarization. Evaluated on the SciSummNet benchmark, TextRank achieves higher ROUGE-L and better captures cross-section findings while avoiding unsupported claims. Limitations include sensitivity to sentence length and inability to paraphrase across sections, with future work targeting hybrid extractive-abstractive pipelines.",
+      "pages": [
+        {
+          "page": 1,
+          "text": "Empirical Comparison of Graph-Based and Term-Weighted Extractive Summarizers for Scientific Articles\nAbstract: Summarizing long scientific manuscripts suffers from the problem of losing key empirical findings while preserving factual accuracy. Our objective is to compare traditional extractive algorithms on academic papers. How do frequency scoring, TF-IDF, and TextRank compare in preserving research findings?\n1. Introduction\nResearchers face information overload when screening technical literature. We introduce a unified benchmark evaluation as our main contribution."
+        },
+        {
+          "page": 2,
+          "text": "2. Methodology\nWe propose a sentence-ranking pipeline evaluated on the SciSummNet benchmark using 100 peer-reviewed computational linguistics articles. We compare Frequency, TF-IDF, and TextRank models across identical preprocessing splits.\n3. Results\nExperimental results demonstrate that TextRank outperforms frequency baselines on ROUGE-L and preserves cross-section findings."
+        },
+        {
+          "page": 3,
+          "text": "4. Limitations\nExtractive methods cannot paraphrase across long sections and remain restricted to English manuscripts.\n5. Future Work\nIn future work, we plan to combine TextRank pre-selection with pretrained abstractive models.\nReferences\n[1] Mihalcea and Tarau, 2004. TextRank."
+        }
+      ]
+    },
+    {
+      "paper_id": "paper-02-clinical-nlp",
+      "title": "De-Identification and Structured Entity Extraction from Electronic Health Records",
+      "file_format": "pdf",
+      "reference_summary": "The paper addresses patient privacy risks when sharing clinical notes for secondary NLP research. Using the i2b2 clinical corpus, the authors evaluate BiLSTM and RoBERTa sequence taggers for automated de-identification. RoBERTa achieves higher recall on rare hospital identifiers, though the study is limited to single-institution English records. Future research will explore cross-hospital domain adaptation.",
+      "pages": [
+        {
+          "page": 1,
+          "text": "De-Identification and Structured Entity Extraction from Electronic Health Records\nAbstract: Sharing clinical narratives creates the challenge of exposing protected patient identifiers. Our goal is to automate clinical de-identification reliably.\n1. Introduction\nHospitals accumulate vast free-text notes that require privacy scrubbing before research use. We present a comparative sequence-labeling benchmark as our primary contribution."
+        },
+        {
+          "page": 2,
+          "text": "2. Methodology\nWe evaluate BiLSTM and RoBERTa models on the i2b2 clinical benchmark containing annotated discharge summaries. Precision, recall, and entity-level F1 are measured under strict cross-validation.\n3. Results\nResults show that RoBERTa improves recall on rare institutional identifiers compared to BiLSTM baselines."
+        },
+        {
+          "page": 3,
+          "text": "4. Limitations\nOur evaluation covers single-institution English records and excludes handwritten scans.\n5. Future Work\nWe plan to investigate federated domain adaptation across multi-hospital cohorts.\nReferences\n[1] Stubbs et al., 2015. i2b2 De-identification."
+        }
+      ]
+    },
+    {
+      "paper_id": "paper-03-vision-inspection",
+      "title": "Lightweight Vision Transformers for Automated Solar Panel Defect Detection",
+      "file_format": "md",
+      "reference_summary": "This work tackles the challenge of inspecting large photovoltaic arrays for micro-cracks under real-time drone constraints. Evaluated on a solar electroluminescence dataset, a pruned Transformer detector achieves higher defect accuracy than a MobileNet CNN baseline while running on edge hardware. Limitations include sensitivity to severe glare, and future work targets thermal-RGB multimodal fusion.",
+      "pages": [
+        {
+          "page": 1,
+          "text": "# Lightweight Vision Transformers for Automated Solar Panel Defect Detection\n## Abstract\nManual inspection of solar farms suffers from high labor cost and missed micro-cracks. Our objective is to deploy an accurate defect detector on resource-constrained drones.\n## 1. Introduction\nPhotovoltaic panels degrade rapidly when micro-fractures go undetected. We propose a pruned attention block tailored for edge devices."
+        },
+        {
+          "page": 2,
+          "text": "## 2. Methodology\nWe train Transformer and CNN models on a custom SolarEL dataset of 4,200 electroluminescence panel images. Models are quantized and benchmarked for latency and F1 score.\n## 3. Results\nFindings demonstrate that the pruned Transformer outperforms the CNN baseline in micro-crack detection accuracy.\n## 4. Limitations\nDetection accuracy degrades under extreme midday specular glare.\n## 5. Future Work\nFuture directions include fusing thermal infrared imagery with RGB frames."
+        }
+      ]
+    },
+    {
+      "paper_id": "paper-04-code-review",
+      "title": "Automated Security Vulnerability Detection in Pull Requests Using Graph Neural Networks",
+      "file_format": "tex",
+      "reference_summary": "To address the bottleneck of manual security auditing in open-source repositories, this paper models code diffs as abstract syntax graphs. Evaluated on the Devign vulnerability benchmark using SVM and Transformer baselines alongside a graph model, the graph approach improves precision on memory-safety bugs. The evaluation is limited to C and C++ functions, with future work extending to Python and Rust repositories.",
+      "pages": [
+        {
+          "page": 1,
+          "text": "\\title{Automated Security Vulnerability Detection in Pull Requests Using Graph Neural Networks}\n\\begin{abstract}\nManual code auditing suffers from the bottleneck of reviewing thousands of daily commits. We aim to flag memory-safety vulnerabilities automatically during pull-request review.\n\\end{abstract}\n\\section{Introduction}\nStatic analyzers frequently produce high false-positive rates on complex pointer arithmetic. How effectively do graph representations capture cross-function data flow? Our main contribution is a diff-level syntax graph classifier."
+        },
+        {
+          "page": 2,
+          "text": "\\section{Methodology}\nWe evaluate our framework on the Devign benchmark comparing SVM, Transformer, and graph baselines across labeled commits. Each function is parsed into control-flow and data-flow edges.\n\\section{Results}\nExperimental results demonstrate higher vulnerability precision over token-only SVM baselines.\n\\section{Limitations}\nThe current pipeline is restricted to C and C++ source files.\n\\section{Future Work}\nWe will explore extending graph extractors to Python and Rust codebases."
+        }
+      ]
+    },
+    {
+      "paper_id": "paper-05-climate-forecast",
+      "title": "Spatio-Temporal Downscaling of Precipitation Forecasts Using Attention-Enhanced Residual Networks",
+      "file_format": "txt",
+      "reference_summary": "Coarse global climate models struggle to capture localized extreme rainfall events needed for municipal flood planning. Using the ERA5 climate benchmark, the authors compare Random Forest, LSTM, and Transformer models for statistical downscaling across river basins. Attention models achieve lower extreme-rainfall error, though performance drops in unmonitored mountain valleys. Future work will incorporate elevation physics constraints.",
+      "pages": [
+        {
+          "page": 1,
+          "text": "Spatio-Temporal Downscaling of Precipitation Forecasts Using Attention-Enhanced Residual Networks\nAbstract: Coarse numerical weather grids suffer from the problem of underestimating localized extreme rainfall. Our objective is to downscale coarse forecasts to neighborhood flood-planning resolution.\n1. Introduction\nMunicipal flood warning requires kilometer-scale precipitation estimates. Can attention mechanisms capture seasonal monsoon shifts better than recurrent baselines? We introduce a multi-scale residual attention framework as our contribution.\n2. Related Work\nEarlier statistical downscaling relied on quantile mapping and linear regression over historical station series. However, linear approaches miss nonlinear convective storms."
+        },
+        {
+          "page": 2,
+          "text": "3. Methodology\nWe evaluate Random Forest, LSTM, and Transformer models on the ERA5 climate benchmark covering twenty years of daily rainfall grids. Each model ingests coarse pressure, humidity, and wind fields to predict local precipitation quantiles. Hyperparameters are tuned using rolling temporal splits to prevent seasonal data leakage.\n4. Results\nResults show that the attention-based Transformer achieves lower root-mean-square error during extreme storm events than Random Forest and LSTM baselines. Spatial correlation also improves across coastal watersheds."
+        },
+        {
+          "page": 3,
+          "text": "5. Discussion\nCapturing long-range moisture transport explains why self-attention outperforms fixed recurrent windows during multi-day typhoons. Nonetheless, peak storm intensity remains slightly smoothed.\n6. Limitations\nForecast skill drops in high-altitude mountain valleys that lack dense rain-gauge calibration stations.\n7. Future Work\nIn future research, we plan to embed topographic conservation constraints directly into the training loss.\nReferences\n[1] Hersbach et al., 2020. The ERA5 Global Reanalysis."
+        }
+      ]
+    },
+    {
+      "paper_id": "paper-06-long-rag-hallucination",
+      "title": "Evaluating Citation Grounding and Hallucination Rates in Long-Document Academic Question Answering",
+      "file_format": "pdf",
+      "reference_summary": "Long-context academic assistants frequently generate plausible but unsupported citations. Evaluated on arXiv and PubMed full-text corpora using BM25, BERT, and Flan-T5 pipelines, sentence-level evidence verification reduces unverified claim rates without sacrificing answer completeness. Key limitations include higher inference latency on CPU hardware and reliance on lexical alignment for numeric claims. Future work will integrate natural language inference verifiers.",
+      "pages": [
+        {
+          "page": 1,
+          "text": "Evaluating Citation Grounding and Hallucination Rates in Long-Document Academic Question Answering\nAbstract: Long-document academic assistants suffer from the problem of fabricating plausible citations that do not appear in source papers. Our objective is to quantify hallucination rates and enforce passage-level citation verification. Which retrieval and verification stages best reduce unsupported claims?\n1. Introduction\nStudents and researchers increasingly rely on automated tools to synthesize multi-page manuscripts. When models paraphrase statistical findings across distant pages, subtle numeric distortions often emerge. We present a sentence-level grounding verifier and multi-paper benchmark as our primary contribution.\n2. Related Work\nPrior summarization benchmarks focused heavily on short news articles such as CNN/DailyMail, where lead bias dominates performance. Scientific articles differ substantially because core methodology, datasets, and limitations appear across separate sections."
+        },
+        {
+          "page": 2,
+          "text": "3. Methodology\nWe construct an evaluation suite from full-text arXiv and PubMed corpora spanning computer science and biomedical research. Our pipeline compares BM25 sparse retrieval, BERT dense encoders, and Flan-T5 generation across overlapping section-aware chunks. Every generated claim is aligned against indexed source sentences to distinguish direct quotes from paraphrased interpretations.\n4. Results\nExperimental findings demonstrate that enforcing passage-level verification cuts unverified claims substantially while maintaining high answer coverage. Sparse BM25 plus exact sentence verification also runs orders of magnitude faster on CPU hardware than large dense rerankers."
+        },
+        {
+          "page": 3,
+          "text": "5. Discussion\nAnalyzing error cases reveals that abstractive generators frequently merge sample sizes from related work into the current paper's results. Keeping section and page provenance visible makes these conflations immediately inspectable.\n6. Limitations\nOur verifier relies on lexical and TF-IDF similarity, which can miss subtle numeric inversions, and abstractive decoding adds latency on CPU hardware.\n7. Future Work\nIn future work, we plan to integrate lightweight natural language inference models to detect subtle contradictions automatically.\nReferences\n[1] Cohan et al., 2018. Discourse-Aware Attention for Long Document Summarization."
+        }
+      ]
+    }
+  ]
+}
