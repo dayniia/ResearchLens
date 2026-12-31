@@ -1,0 +1,29 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: researchlens-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - researchlens_uploads:/workspace/backend/uploads
+      - researchlens_db:/workspace/backend/data
+    environment:
+      - DATABASE_URL=sqlite:////workspace/backend/data/researchlens.db
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    container_name: researchlens-frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  researchlens_uploads:
+  researchlens_db:
