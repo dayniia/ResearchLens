@@ -37,3 +37,36 @@ class ExtractiveComparisonResult(BaseModel):
     detail_level: DetailLevel
     total_candidate_sentences: int = Field(..., ge=0)
     results: dict[ExtractiveMethod, ExtractiveSummaryResult]
+
+
+class AbstractiveChunkSummary(BaseModel):
+    """Abstractive summary generated for a single section-aware chunk with page provenance."""
+
+    chunk_id: int = Field(..., ge=1)
+    section_name: str
+    section_heading: str
+    page_numbers: list[int] = Field(default_factory=list)
+    primary_page: int = Field(..., ge=1)
+    input_token_count: int = Field(..., ge=0)
+    summary_text: str
+
+
+class AbstractiveSummaryResult(BaseModel):
+    """Output produced by a pretrained Hugging Face abstractive summarization model."""
+
+    model_name: str
+    detail_level: DetailLevel
+    chunks_processed: int = Field(..., ge=0)
+    summary_text: str
+    chunk_summaries: list[AbstractiveChunkSummary] = Field(default_factory=list)
+    warnings: list[str] = Field(default_factory=list)
+    processing_time_ms: float = Field(..., ge=0.0)
+
+
+class SideBySideSummaryComparison(BaseModel):
+    """Unified comparison pairing extractive baselines with an abstractive summary."""
+
+    detail_level: DetailLevel
+    extractive: ExtractiveComparisonResult
+    abstractive: AbstractiveSummaryResult
+
