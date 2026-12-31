@@ -18,6 +18,9 @@ backend/uploads/*
 .env
 .env.local
 
+# Local project specification prompt (kept locally, excluded from GitHub)
+prompt.md
+
 # Frontend (for later phases)
 frontend/node_modules/
 frontend/dist/
