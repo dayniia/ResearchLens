@@ -76,15 +76,32 @@ Evaluated on `ResearchLens Academic Summarization Benchmark v1` (`6` papers, `st
 
 ## Local Development Setup
 
-### 1. Backend (Python 3.12+)
+### 1. Backend (Python 3.12+ Virtual Environment)
 
-```bash
+**Windows (PowerShell):**
+
+```powershell
 cd backend
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 python -m spacy download en_core_web_sm
 
 # Optional: install CPU PyTorch to run Hugging Face abstractive models locally
-# pip install torch --index-url https://download.pytorch.org/whl/cpu
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+uvicorn app.main:app --reload --port 8000
+```
+
+**macOS / Linux:**
+
+```bash
+cd backend
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python -m spacy download en_core_web_sm
+pip install torch --index-url https://download.pytorch.org/whl/cpu
 
 uvicorn app.main:app --reload --port 8000
 ```
