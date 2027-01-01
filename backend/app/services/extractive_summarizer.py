@@ -5,6 +5,7 @@ from dataclasses import dataclass
 import math
 import re
 import time
+import zipfile
 
 import nltk
 import numpy as np
@@ -49,7 +50,7 @@ def _get_stopwords() -> frozenset[str]:
     try:
         nltk.data.find("corpora/stopwords")
         return frozenset(nltk.corpus.stopwords.words("english")) | frozenset(ENGLISH_STOP_WORDS)
-    except LookupError:
+    except (LookupError, OSError, zipfile.BadZipFile):
         return frozenset(ENGLISH_STOP_WORDS)
 
 

@@ -108,3 +108,13 @@ class RunExperimentRequest(BaseModel):
     detail_level: DetailLevel = "standard"
     include_abstractive: bool = False
     abstractive_model: str = DEFAULT_ABSTRACTIVE_MODEL
+
+
+class ImportUrlRequest(BaseModel):
+    """Request payload for importing an academic paper from an arXiv or document URL."""
+
+    url: str = Field(..., min_length=5, description="arXiv URL, arxiv:<id>, or direct paper URL.")
+    prefer_source: bool = Field(
+        default=True,
+        description="For arXiv papers, prefer retrieving LaTeX (.tex) source before falling back to PDF.",
+    )

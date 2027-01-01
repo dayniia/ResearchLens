@@ -1,5 +1,5 @@
 {
-  "experiment_id": "b344034e-b488-4d0c-9bab-1dabb9b9a4a5",
+  "experiment_id": "286252ae-0f7e-449a-9128-c51199fcd7e2",
   "dataset_name": "ResearchLens Academic Summarization Benchmark v1",
   "papers_count": 6,
   "detail_level": "standard",
@@ -15,7 +15,7 @@
       "avg_bertscore_f1": null,
       "avg_factual_consistency": 1.0,
       "avg_information_coverage": 0.5926,
-      "avg_processing_time_ms": 32.575
+      "avg_processing_time_ms": 9.478
     },
     {
       "model_name": "tfidf",
@@ -28,7 +28,7 @@
       "avg_bertscore_f1": null,
       "avg_factual_consistency": 1.0,
       "avg_information_coverage": 0.6482,
-      "avg_processing_time_ms": 33.46
+      "avg_processing_time_ms": 8.155
     },
     {
       "model_name": "textrank",
@@ -41,7 +41,20 @@
       "avg_bertscore_f1": null,
       "avg_factual_consistency": 1.0,
       "avg_information_coverage": 0.5741,
-      "avg_processing_time_ms": 34.096
+      "avg_processing_time_ms": 10.385
+    },
+    {
+      "model_name": "Falconsai/text_summarization",
+      "approach": "abstractive",
+      "papers_evaluated": 6,
+      "avg_rouge_1": 0.348,
+      "avg_rouge_2": 0.1103,
+      "avg_rouge_l": 0.2111,
+      "avg_semantic_similarity": 0.2586,
+      "avg_bertscore_f1": null,
+      "avg_factual_consistency": 1.0,
+      "avg_information_coverage": 1.0,
+      "avg_processing_time_ms": 84802.1
     }
   ],
   "per_paper_results": [
@@ -86,7 +99,7 @@
         ]
       },
       "compression_ratio": 0.3776,
-      "processing_time_ms": 30.613
+      "processing_time_ms": 6.528
     },
     {
       "paper_id": "paper-01-extractive-eval",
@@ -129,7 +142,7 @@
         ]
       },
       "compression_ratio": 0.4196,
-      "processing_time_ms": 37.842
+      "processing_time_ms": 7.572
     },
     {
       "paper_id": "paper-01-extractive-eval",
@@ -172,7 +185,49 @@
         ]
       },
       "compression_ratio": 0.3427,
-      "processing_time_ms": 26.966
+      "processing_time_ms": 8.758
+    },
+    {
+      "paper_id": "paper-01-extractive-eval",
+      "paper_title": "Empirical Comparison of Graph-Based and Term-Weighted Extractive Summarizers for Scientific Articles",
+      "document_word_count": 143,
+      "model_name": "Falconsai/text_summarization",
+      "approach": "abstractive",
+      "generated_summary": "Summarizing long scientific manuscripts suffers from the problem of losing key empirical findings while preserving factual accuracy. Our objective is to compare traditional extractive algorithms on academic papers. We introduce a unified benchmark evaluation as our main contribution. We propose a sentence-ranking pipeline evaluated on SciSummNet benchmark. We compare Frequency, TF-IDF, and TextRank models across identical preprocessing splits. Experimental results demonstrate that TextRank outperforms frequency baselines on ROUGE-L and preserves cross-section findings. Extractive methods cannot paraphrase across long sections and remain restricted to English manuscripts. TextRank pre-selection will combine Pre-Selection with pretrained abstractive models. References [1] Mihalcea and Tarau, 2004.",
+      "rouge": {
+        "rouge_1": 0.378,
+        "rouge_2": 0.1235,
+        "rouge_l": 0.2195
+      },
+      "semantic_similarity": 0.2364,
+      "semantic_backend": "tfidf_jaccard_proxy",
+      "bertscore_f1": null,
+      "factual_consistency": {
+        "support_ratio": 1.0,
+        "total_claims": 9,
+        "verified_claims": 7,
+        "partially_verified_claims": 2,
+        "unverified_claims": 0,
+        "unverified_sentences": []
+      },
+      "information_coverage": {
+        "coverage_ratio": 1.0,
+        "total_identified_fields": 9,
+        "covered_fields": [
+          "research_problem",
+          "objectives",
+          "methodology",
+          "datasets",
+          "models",
+          "main_findings",
+          "contributions",
+          "limitations",
+          "future_work"
+        ],
+        "missed_fields": []
+      },
+      "compression_ratio": 0.6993,
+      "processing_time_ms": 486410.845
     },
     {
       "paper_id": "paper-02-clinical-nlp",
@@ -215,7 +270,7 @@
         ]
       },
       "compression_ratio": 0.4103,
-      "processing_time_ms": 46.486
+      "processing_time_ms": 4.719
     },
     {
       "paper_id": "paper-02-clinical-nlp",
@@ -258,7 +313,7 @@
         ]
       },
       "compression_ratio": 0.4359,
-      "processing_time_ms": 44.606
+      "processing_time_ms": 6.885
     },
     {
       "paper_id": "paper-02-clinical-nlp",
@@ -301,7 +356,49 @@
         ]
       },
       "compression_ratio": 0.4103,
-      "processing_time_ms": 51.862
+      "processing_time_ms": 12.101
+    },
+    {
+      "paper_id": "paper-02-clinical-nlp",
+      "paper_title": "De-Identification and Structured Entity Extraction from Electronic Health Records",
+      "document_word_count": 117,
+      "model_name": "Falconsai/text_summarization",
+      "approach": "abstractive",
+      "generated_summary": "Sharing clinical narratives creates the challenge of exposing protected patient identifiers. Our goal is to automate clinical de-identification reliably. Hospitals accumulate vast free-text notes that require privacy scrubbing before research use. We present a comparative sequence-labeling benchmark as our primary contribution. We evaluate BiLSTM and RoBERTa models on the i2b2 clinical benchmark. Precision, recall, and entity-level F1 are measured under strict cross-validation. RoBERTa improves recall on rare institutional identifiers compared to BiLSTM baselines. Our evaluation covers single-institution English records and excludes handwritten scans. We plan to investigate federated domain adaptation across multi-hospital cohorts. References [1] Stubbs et al., 2015. i2b2 De-identification.",
+      "rouge": {
+        "rouge_1": 0.3855,
+        "rouge_2": 0.1585,
+        "rouge_l": 0.253
+      },
+      "semantic_similarity": 0.343,
+      "semantic_backend": "tfidf_jaccard_proxy",
+      "bertscore_f1": null,
+      "factual_consistency": {
+        "support_ratio": 1.0,
+        "total_claims": 10,
+        "verified_claims": 9,
+        "partially_verified_claims": 1,
+        "unverified_claims": 0,
+        "unverified_sentences": []
+      },
+      "information_coverage": {
+        "coverage_ratio": 1.0,
+        "total_identified_fields": 9,
+        "covered_fields": [
+          "research_problem",
+          "objectives",
+          "methodology",
+          "datasets",
+          "models",
+          "main_findings",
+          "contributions",
+          "limitations",
+          "future_work"
+        ],
+        "missed_fields": []
+      },
+      "compression_ratio": 0.8632,
+      "processing_time_ms": 3739.646
     },
     {
       "paper_id": "paper-03-vision-inspection",
@@ -344,7 +441,7 @@
         ]
       },
       "compression_ratio": 0.4595,
-      "processing_time_ms": 22.961
+      "processing_time_ms": 8.544
     },
     {
       "paper_id": "paper-03-vision-inspection",
@@ -387,7 +484,7 @@
         ]
       },
       "compression_ratio": 0.4775,
-      "processing_time_ms": 25.678
+      "processing_time_ms": 9.17
     },
     {
       "paper_id": "paper-03-vision-inspection",
@@ -430,7 +527,49 @@
         ]
       },
       "compression_ratio": 0.4144,
-      "processing_time_ms": 25.548
+      "processing_time_ms": 14.592
+    },
+    {
+      "paper_id": "paper-03-vision-inspection",
+      "paper_title": "Lightweight Vision Transformers for Automated Solar Panel Defect Detection",
+      "document_word_count": 111,
+      "model_name": "Falconsai/text_summarization",
+      "approach": "abstractive",
+      "generated_summary": "Manual inspection of solar farms suffers from labor cost and missed micro-cracks. Our objective is to deploy an accurate defect detector on resource-constrained drones. Photovoltaic panels degrade rapidly when micro-fractures go undetected. We propose a pruned attention block tailored for edge devices. We train Transformer and CNN models on a custom SolarEL dataset. Models are quantized and benchmarked for latency and F1 score. Findings demonstrate that the pruned Transformer outperforms the CNN baseline in micro-crack detection accuracy. Detection accuracy degrades under extreme midday specular glare. Future directions include fusing thermal infrared imagery with RGB frames.",
+      "rouge": {
+        "rouge_1": 0.3613,
+        "rouge_2": 0.0654,
+        "rouge_l": 0.1806
+      },
+      "semantic_similarity": 0.2321,
+      "semantic_backend": "tfidf_jaccard_proxy",
+      "bertscore_f1": null,
+      "factual_consistency": {
+        "support_ratio": 1.0,
+        "total_claims": 9,
+        "verified_claims": 8,
+        "partially_verified_claims": 1,
+        "unverified_claims": 0,
+        "unverified_sentences": []
+      },
+      "information_coverage": {
+        "coverage_ratio": 1.0,
+        "total_identified_fields": 9,
+        "covered_fields": [
+          "research_problem",
+          "objectives",
+          "methodology",
+          "datasets",
+          "models",
+          "main_findings",
+          "contributions",
+          "limitations",
+          "future_work"
+        ],
+        "missed_fields": []
+      },
+      "compression_ratio": 0.8559,
+      "processing_time_ms": 3587.195
     },
     {
       "paper_id": "paper-04-code-review",
@@ -473,7 +612,7 @@
         ]
       },
       "compression_ratio": 0.3607,
-      "processing_time_ms": 26.574
+      "processing_time_ms": 11.078
     },
     {
       "paper_id": "paper-04-code-review",
@@ -516,7 +655,7 @@
         ]
       },
       "compression_ratio": 0.4262,
-      "processing_time_ms": 24.074
+      "processing_time_ms": 8.775
     },
     {
       "paper_id": "paper-04-code-review",
@@ -559,7 +698,49 @@
         ]
       },
       "compression_ratio": 0.377,
-      "processing_time_ms": 31.478
+      "processing_time_ms": 11.412
+    },
+    {
+      "paper_id": "paper-04-code-review",
+      "paper_title": "Automated Security Vulnerability Detection in Pull Requests Using Graph Neural Networks",
+      "document_word_count": 122,
+      "model_name": "Falconsai/text_summarization",
+      "approach": "abstractive",
+      "generated_summary": "Manual code auditing suffers from the bottleneck of reviewing thousands of daily commits. We aim to flag memory-safety vulnerabilities automatically during pull-request review. Static analyzers often produce high false-positive rates on complex pointer arithmetic. Our main contribution is a diff-level syntax graph classifier. Devign benchmark compares SVM, Transformer, and graph baselines across labeled commits. Each function is parsed into control-flow and data-flow edges. Experimental results demonstrate higher vulnerability precision over token-only SVM baselines. current pipeline is restricted to C and C++ source files. We will explore extending graph extractors to Python and Rust codebases.",
+      "rouge": {
+        "rouge_1": 0.4024,
+        "rouge_2": 0.1111,
+        "rouge_l": 0.2439
+      },
+      "semantic_similarity": 0.2517,
+      "semantic_backend": "tfidf_jaccard_proxy",
+      "bertscore_f1": null,
+      "factual_consistency": {
+        "support_ratio": 1.0,
+        "total_claims": 8,
+        "verified_claims": 7,
+        "partially_verified_claims": 1,
+        "unverified_claims": 0,
+        "unverified_sentences": []
+      },
+      "information_coverage": {
+        "coverage_ratio": 1.0,
+        "total_identified_fields": 9,
+        "covered_fields": [
+          "research_problem",
+          "objectives",
+          "methodology",
+          "datasets",
+          "models",
+          "main_findings",
+          "contributions",
+          "limitations",
+          "future_work"
+        ],
+        "missed_fields": []
+      },
+      "compression_ratio": 0.7705,
+      "processing_time_ms": 3104.855
     },
     {
       "paper_id": "paper-05-climate-forecast",
@@ -602,7 +783,7 @@
         ]
       },
       "compression_ratio": 0.3037,
-      "processing_time_ms": 31.793
+      "processing_time_ms": 12.501
     },
     {
       "paper_id": "paper-05-climate-forecast",
@@ -645,7 +826,7 @@
         ]
       },
       "compression_ratio": 0.3131,
-      "processing_time_ms": 30.215
+      "processing_time_ms": 9.218
     },
     {
       "paper_id": "paper-05-climate-forecast",
@@ -688,7 +869,49 @@
         ]
       },
       "compression_ratio": 0.285,
-      "processing_time_ms": 34.337
+      "processing_time_ms": 8.312
+    },
+    {
+      "paper_id": "paper-05-climate-forecast",
+      "paper_title": "Spatio-Temporal Downscaling of Precipitation Forecasts Using Attention-Enhanced Residual Networks",
+      "document_word_count": 214,
+      "model_name": "Falconsai/text_summarization",
+      "approach": "abstractive",
+      "generated_summary": "Coarse numerical weather grids suffer from the problem of underestimating localized extreme rainfall. Our objective is to downscale coarse forecasts to neighborhood flood-planning resolution. Municipal flood warning requires kilometer-scale precipitation estimates. Can attention mechanisms capture seasonal monsoon shifts better than recurrent baselines? We introduce a multi-scale residual attention framework. Earlier statistical downscaling relied on quantile mapping and linear regression over historical station series. However, linear approaches miss nonlinear convective storms. Random Forest, LSTM, and Transformer models are evaluated on the ERA5 climate benchmark. Each model ingests coarse pressure, humidity, and wind fields to predict local precipitation quantiles. Transformer achieves lower root-mean-square error during extreme storm events than Random Forest and LSTM baselines. Spatial correlation also improves across coastal watersheds. self-attention outperforms fixed recurrent windows during multi-day typhoons. peak storm intensity remains slightly smoothed. Forecast skill drops in high-altitude mountain valleys that lack dense rain-gauge calibration stations. In future research, we plan to embed topographic conservation constraints directly into the training loss. References [1] Hersbach et al., 2020.",
+      "rouge": {
+        "rouge_1": 0.2918,
+        "rouge_2": 0.1299,
+        "rouge_l": 0.1803
+      },
+      "semantic_similarity": 0.2639,
+      "semantic_backend": "tfidf_jaccard_proxy",
+      "bertscore_f1": null,
+      "factual_consistency": {
+        "support_ratio": 1.0,
+        "total_claims": 14,
+        "verified_claims": 13,
+        "partially_verified_claims": 1,
+        "unverified_claims": 0,
+        "unverified_sentences": []
+      },
+      "information_coverage": {
+        "coverage_ratio": 1.0,
+        "total_identified_fields": 9,
+        "covered_fields": [
+          "research_problem",
+          "objectives",
+          "methodology",
+          "datasets",
+          "models",
+          "main_findings",
+          "contributions",
+          "limitations",
+          "future_work"
+        ],
+        "missed_fields": []
+      },
+      "compression_ratio": 0.7804,
+      "processing_time_ms": 5688.29
     },
     {
       "paper_id": "paper-06-long-rag-hallucination",
@@ -731,7 +954,7 @@
         ]
       },
       "compression_ratio": 0.257,
-      "processing_time_ms": 37.024
+      "processing_time_ms": 13.501
     },
     {
       "paper_id": "paper-06-long-rag-hallucination",
@@ -774,7 +997,7 @@
         ]
       },
       "compression_ratio": 0.2606,
-      "processing_time_ms": 38.346
+      "processing_time_ms": 7.311
     },
     {
       "paper_id": "paper-06-long-rag-hallucination",
@@ -817,25 +1040,70 @@
         ]
       },
       "compression_ratio": 0.2254,
-      "processing_time_ms": 34.385
+      "processing_time_ms": 7.137
+    },
+    {
+      "paper_id": "paper-06-long-rag-hallucination",
+      "paper_title": "Evaluating Citation Grounding and Hallucination Rates in Long-Document Academic Question Answering",
+      "document_word_count": 284,
+      "model_name": "Falconsai/text_summarization",
+      "approach": "abstractive",
+      "generated_summary": "Long-document academic assistants suffer from the problem of fabricating plausible citations that do not appear in source papers. Our objective is to quantify hallucination rates and enforce passage-level citation verification. Which retrieval and verification stages best reduce unsupported claims? Students and researchers increasingly rely on automated tools to synthesize multi-page manuscripts. When models paraphrase statistical findings across distant pages, subtle numeric distortions often emerge. Prior summarization benchmarks focused heavily on short news articles such as CNN/DailyMail. Scientific articles differ substantially because core methodology, datasets, and limitations appear across separate sections. BM25 sparse retrieval, BERT dense encoders, and Flan-T5 generation. Every generated claim is aligned against indexed source sentences. enforcing passage-level verification cuts unverified claims substantially while maintaining high answer coverage. Sparse BM25 plus exact sentence verification also runs orders of magnitude faster than large dense rerankers. Keeping section and page provenance visible makes these conflations immediately inspectable. Abstractive generators often merge sample sizes from related work into the paper's results. Our verifier relies on lexical and TF-IDF similarity. abstractive decoding adds latency on CPU hardware.. In future work, we plan to integrate lightweight natural language inference models to detect subtle contradictions automatically. References [1] Cohan et al., 2018. Discourse-Aware Attention for Long Document Summarization.",
+      "rouge": {
+        "rouge_1": 0.2691,
+        "rouge_2": 0.0733,
+        "rouge_l": 0.1891
+      },
+      "semantic_similarity": 0.2244,
+      "semantic_backend": "tfidf_jaccard_proxy",
+      "bertscore_f1": null,
+      "factual_consistency": {
+        "support_ratio": 1.0,
+        "total_claims": 15,
+        "verified_claims": 12,
+        "partially_verified_claims": 3,
+        "unverified_claims": 0,
+        "unverified_sentences": []
+      },
+      "information_coverage": {
+        "coverage_ratio": 1.0,
+        "total_identified_fields": 9,
+        "covered_fields": [
+          "research_problem",
+          "objectives",
+          "methodology",
+          "datasets",
+          "models",
+          "main_findings",
+          "contributions",
+          "limitations",
+          "future_work"
+        ],
+        "missed_fields": []
+      },
+      "compression_ratio": 0.7183,
+      "processing_time_ms": 6281.767
     }
   ],
   "error_analysis": {
-    "total_cases_flagged": 6,
+    "total_cases_flagged": 12,
     "category_counts": {
       "low_information_coverage": 4,
+      "under_compression": 6,
       "low_lexical_overlap": 2
     },
     "length_bucket_rouge1": {
       "short_or_medium": {
         "frequency": 0.306,
         "tfidf": 0.3463,
-        "textrank": 0.3286
+        "textrank": 0.3286,
+        "Falconsai/text_summarization": 0.3831
       },
       "long": {
         "frequency": 0.3037,
         "tfidf": 0.3057,
-        "textrank": 0.2708
+        "textrank": 0.2708,
+        "Falconsai/text_summarization": 0.313
       }
     },
     "cases": [
@@ -845,6 +1113,30 @@
         "category": "low_information_coverage",
         "severity": "medium",
         "description": "Coverage ratio was 0.44; missed key fields: objectives, datasets, contributions, limitations.",
+        "example_excerpt": null
+      },
+      {
+        "paper_id": "paper-01-extractive-eval",
+        "model_name": "Falconsai/text_summarization",
+        "category": "under_compression",
+        "severity": "low",
+        "description": "Compression ratio was 0.70.",
+        "example_excerpt": null
+      },
+      {
+        "paper_id": "paper-02-clinical-nlp",
+        "model_name": "Falconsai/text_summarization",
+        "category": "under_compression",
+        "severity": "low",
+        "description": "Compression ratio was 0.86.",
+        "example_excerpt": null
+      },
+      {
+        "paper_id": "paper-03-vision-inspection",
+        "model_name": "Falconsai/text_summarization",
+        "category": "under_compression",
+        "severity": "low",
+        "description": "Compression ratio was 0.86.",
         "example_excerpt": null
       },
       {
@@ -861,6 +1153,22 @@
         "category": "low_information_coverage",
         "severity": "medium",
         "description": "Coverage ratio was 0.44; missed key fields: research_problem, objectives, main_findings, contributions.",
+        "example_excerpt": null
+      },
+      {
+        "paper_id": "paper-04-code-review",
+        "model_name": "Falconsai/text_summarization",
+        "category": "under_compression",
+        "severity": "low",
+        "description": "Compression ratio was 0.77.",
+        "example_excerpt": null
+      },
+      {
+        "paper_id": "paper-05-climate-forecast",
+        "model_name": "Falconsai/text_summarization",
+        "category": "under_compression",
+        "severity": "low",
+        "description": "Compression ratio was 0.78.",
         "example_excerpt": null
       },
       {
@@ -885,6 +1193,14 @@
         "category": "low_lexical_overlap",
         "severity": "low",
         "description": "ROUGE-1 (0.229) fell below 0.25 against the reference summary.",
+        "example_excerpt": null
+      },
+      {
+        "paper_id": "paper-06-long-rag-hallucination",
+        "model_name": "Falconsai/text_summarization",
+        "category": "under_compression",
+        "severity": "low",
+        "description": "Compression ratio was 0.72.",
         "example_excerpt": null
       }
     ]

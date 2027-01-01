@@ -1,6 +1,7 @@
 """Sentence-aware text chunking with section and page reference preservation."""
 
 import re
+import zipfile
 
 import nltk
 
@@ -42,12 +43,12 @@ _CANDIDATE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"'(\[])")
 
 
 def _nltk_punkt_available() -> bool:
-    """Return True if an NLTK Punkt sentence tokenizer model is available locally."""
+    """Return True if an NLTK Punkt sentence tokenizer model is available and readable."""
     for resource in ("tokenizers/punkt_tab", "tokenizers/punkt"):
         try:
             nltk.data.find(resource)
             return True
-        except LookupError:
+        except (LookupError, OSError, zipfile.BadZipFile):
             continue
     return False
 
@@ -59,7 +60,10 @@ def split_sentences(text: str) -> list[str]:
         return []
 
     if _nltk_punkt_available():
-        return [s.strip() for s in nltk.sent_tokenize(cleaned) if s.strip()]
+        try:
+            return [s.strip() for s in nltk.sent_tokenize(cleaned) if s.strip()]
+        except (LookupError, OSError, zipfile.BadZipFile):
+            pass
 
     sentences: list[str] = []
     for paragraph in re.split(r"\n{2,}", cleaned):

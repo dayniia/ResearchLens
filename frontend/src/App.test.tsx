@@ -68,4 +68,62 @@ describe("ResearchLens Frontend", () => {
     expect(screen.getByText(/Unsupported file type/i)).toBeInTheDocument();
     expect(onDone).not.toHaveBeenCalled();
   });
+
+  it("supports importing an arXiv URL on UploadPage", async () => {
+    const onDone = vi.fn(async () => {});
+    const fetchMock = vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+      const url = String(input);
+      if (url.endsWith("/papers/import-url")) {
+        return new Response(
+          JSON.stringify({
+            paper_id: "arxiv-1",
+            filename: "arxiv_1706.03762.tex",
+            file_format: "tex",
+            file_size_bytes: 1024,
+            source_type: "arxiv_url",
+            source_url: "https://arxiv.org/abs/1706.03762",
+            location_type: "segment",
+            total_pages: 1,
+            extracted_pages_count: 1,
+            empty_pages: [],
+            total_characters: 400,
+            has_low_text: false,
+            ocr_status: "not_applicable",
+            warning: null,
+            pages: [{ page: 1, text: "Attention Is All You Need" }],
+          }),
+          { status: 201 }
+        );
+      }
+      if (url.endsWith("/papers/arxiv-1/process")) {
+        return new Response(
+          JSON.stringify({
+            paper_id: "arxiv-1",
+            status: "completed",
+            detail_level: "standard",
+            sections_count: 3,
+            chunks_count: 3,
+            abstractive_included: false,
+            warnings: [],
+            error_message: null,
+          }),
+          { status: 200 }
+        );
+      }
+      return new Response("{}", { status: 404 });
+    });
+
+    render(<UploadPage onUploadedAndProcessed={onDone} />);
+    const user = userEvent.setup();
+    await user.click(screen.getByRole("button", { name: /import url \/ arxiv/i }));
+
+    const urlInput = screen.getByLabelText(/arXiv URL/i);
+    await user.type(urlInput, "https://arxiv.org/abs/1706.03762");
+    await user.click(screen.getByRole("button", { name: /import & analyze paper/i }));
+
+    await waitFor(() => {
+      expect(onDone).toHaveBeenCalledWith("arxiv-1");
+    });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
 });

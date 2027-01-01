@@ -151,6 +151,20 @@ def test_split_sentences_respects_academic_abbreviations() -> None:
     assert sentences[1].startswith("However,")
 
 
+def test_split_sentences_falls_back_when_nltk_archive_corrupted(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import zipfile
+    import nltk
+
+    def _corrupted_find(resource: str):
+        raise zipfile.BadZipFile(f"Corrupted {resource}")
+
+    monkeypatch.setattr(nltk.data, "find", _corrupted_find)
+    sentences = split_sentences("First sentence here. Second sentence follows.")
+    assert sentences == ["First sentence here.", "Second sentence follows."]
+
+
 def test_chunk_sections_preserves_boundaries_overlap_and_page_references() -> None:
     pages = [
         PageContent(

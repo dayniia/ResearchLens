@@ -48,6 +48,13 @@ export const api = {
     });
   },
 
+  importPaperFromUrl: (url: string, preferSource: boolean = true) =>
+    requestJson<PaperUploadResponse>("/papers/import-url", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ url, prefer_source: preferSource }),
+    }),
+
   processPaper: (
     paperId: string,
     options: {

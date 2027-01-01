@@ -10,7 +10,7 @@
   - **PDF**: Page-by-page extraction via PyMuPDF (`fitz`) preserving 1-based physical page numbers, blank-page tracking, encrypted/corrupt file checks, and low-text scanned PDF OCR recommendations (`OCRProvider` hook).
   - **DOCX**: Paragraph and table extraction in reading order with explicit Word page-break segmentation (`python-docx`).
   - **TXT / MD / TEX**: Encoding fallback (`utf-8-sig`, `utf-8`, `cp1252`, `latin-1`), binary rejection, and LaTeX `%` comment stripping while keeping `\section{...}` markers intact.
-  - **Future URL / arXiv Readiness**: Schemas include `source_type` (`upload`, `arxiv_url`, `url`) and `source_url` so academic URL fetchers plug cleanly into `extract_document()`.
+  - **URL & arXiv Retrieval (`POST /api/papers/import-url`)**: Paste an arXiv URL (`abs`, `pdf`, `e-print`, `arxiv:<id>`) or direct document URL to retrieve available LaTeX (`.tex` / `.tar.gz` with `\input` assembly) or PDF source documents safely.
 - **Text Preprocessing & Section Detection**:
   - Unicode NFKC normalization, PDF hyphenation repair, soft line-wrap merging, canonical academic section identification (`abstract`, `introduction`, `related_work`, `methodology`, `results`, `discussion`, `conclusion`, `limitations`, `future_work`, `references`), and overlapping sentence-aware chunking.
 - **Extractive & Abstractive Summarization**:
@@ -66,11 +66,12 @@ researchlens/
 
 Evaluated on `ResearchLens Academic Summarization Benchmark v1` (`6` papers, `standard` detail level; see [experimental_results.md](research/experimental_results.md)):
 
-| Model | ROUGE-1 | ROUGE-2 | ROUGE-L | Factual Consistency | Info Coverage | Avg Time (ms) |
-|---|---:|---:|---:|---:|---:|---:|
-| `frequency` | 0.3048 | 0.1034 | 0.2034 | 1.0000 | 0.5926 | 32.575 |
-| `tfidf` | **0.3260** | **0.1248** | **0.2203** | 1.0000 | **0.6482** | 33.460 |
-| `textrank` | 0.2997 | 0.1072 | 0.2169 | 1.0000 | 0.5741 | 34.096 |
+| Model | Approach | ROUGE-1 | ROUGE-2 | ROUGE-L | Factual Consistency | Info Coverage | Avg Time (ms) |
+|---|---|---:|---:|---:|---:|---:|---:|
+| `frequency` | Extractive | 0.3048 | 0.1034 | 0.2034 | 1.0000 | 0.5926 | 9.478 |
+| `tfidf` | Extractive | 0.3260 | **0.1248** | **0.2203** | 1.0000 | 0.6482 | **8.155** |
+| `textrank` | Extractive | 0.2997 | 0.1072 | 0.2169 | 1.0000 | 0.5741 | 10.385 |
+| `Falconsai/text_summarization` | Abstractive | **0.3480** | 0.1103 | 0.2111 | 1.0000 | **1.0000** | 84,802.100 |
 
 ---
 

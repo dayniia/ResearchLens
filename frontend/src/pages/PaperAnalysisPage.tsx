@@ -96,7 +96,23 @@ export function PaperAnalysisPage({
             <h1 className="text-xl font-semibold text-slate-900 dark:text-slate-100">
               {paper.title || paper.filename}
             </h1>
-            <p className="text-xs text-slate-500 dark:text-slate-400">File: {paper.filename}</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              File: {paper.filename}
+              {paper.source_url ? (
+                <>
+                  {" "}
+                  · Source:{" "}
+                  <a
+                    href={paper.source_url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-indigo-600 underline dark:text-indigo-400"
+                  >
+                    {paper.source_url}
+                  </a>
+                </>
+              ) : null}
+            </p>
           </div>
 
           <div className="flex flex-wrap gap-2">
